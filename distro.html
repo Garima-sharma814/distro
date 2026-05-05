@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distro — Write once. Reach everywhere.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --canvas: #f7f6f2;
+      --ink: #1a1a18;
+      --ink-muted: #73726c;
+      --ink-faint: #b0aea8;
+      --border: #e4e2da;
+      --orange: #d85a30;
+      --orange-soft: #f0997b;
+      --orange-pale: #fdf1ec;
+      --white: #ffffff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Tahoma, 'Inter', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(247, 246, 242, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s;
+    }
+
+    nav.scrolled {
+      border-bottom-color: var(--border);
+    }
+
+    .logo {
+      font-family: Tahoma, 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 20px;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--orange);
+    }
+
+    .nav-cta {
+      background: var(--ink);
+      color: var(--canvas);
+      font-family: 'Inter', Tahoma, sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 20px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      text-decoration: none;
+    }
+
+    .nav-cta:hover {
+      background: var(--orange);
+      transform: translateY(-1px);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(216, 90, 48, 0.08) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulse-glow 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse-glow {
+
+      0%,
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.6;
+      }
+
+      50% {
+        transform: translate(-50%, -50%) scale(1.1);
+        opacity: 1;
+      }
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fade-up 0.6s ease forwards 0.2s;
+    }
+
+    .hero-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(42px, 7vw, 80px);
+      line-height: 1.1;
+      letter-spacing: -1px;
+      color: var(--ink);
+      max-width: 900px;
+      margin-bottom: 12px;
+      opacity: 0;
+      animation: fade-up 0.7s ease forwards 0.35s;
+    }
+
+    em {
+      font-style: italic;
+      color: var(--orange);
+    }
+
+    .hero-sub-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(42px, 7vw, 80px);
+      line-height: 1.1;
+      letter-spacing: -1px;
+      color: var(--ink);
+      max-width: 800px;
+      margin-bottom: 12px;
+      opacity: 0;
+      animation: fade-up 0.7s ease forwards 0.35s;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--ink-muted);
+      font-weight: 300;
+      max-width: 480px;
+      margin: 0 auto 48px;
+      opacity: 0;
+      animation: fade-up 0.7s ease forwards 0.5s;
+    }
+
+    .hero-form {
+      display: flex;
+      gap: 10px;
+      max-width: 420px;
+      width: 100%;
+      opacity: 0;
+      animation: fade-up 0.7s ease forwards 0.65s;
+    }
+
+    .hero-form input {
+      flex: 1;
+      padding: 13px 18px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--white);
+      font-family: 'Inter', Tahoma, sans-serif;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .hero-form input:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(216, 90, 48, 0.1);
+    }
+
+    .hero-form input::placeholder {
+      color: var(--ink-faint);
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: white;
+      font-family: 'Inter', Tahoma, sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 13px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: #c24e26;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .hero-note {
+      font-size: 12px;
+      color: var(--ink-faint);
+      margin-top: 14px;
+      opacity: 0;
+      animation: fade-up 0.7s ease forwards 0.8s;
+    }
+
+    @keyframes fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 100px 24px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .container-wide {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+      margin-bottom: 20px;
+    }
+
+    .section-body {
+      font-size: 16px;
+      color: var(--ink-muted);
+      line-height: 1.8;
+      max-width: 560px;
+    }
+
+    /* PAIN SECTION */
+    .pain-section {
+      background: var(--white);
+    }
+
+    .pain-steps {
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+
+    .pain-steps::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--border), var(--orange-soft), var(--border));
+    }
+
+    .pain-step {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      padding: 20px 0;
+      opacity: 0;
+      transform: translateX(-16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .pain-step.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+      transition: background 0.3s, border-color 0.3s, color 0.3s;
+    }
+
+    .pain-step.visible .step-num {
+      background: var(--orange-pale);
+      border-color: var(--orange-soft);
+      color: var(--orange);
+    }
+
+    .step-content strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .step-content span {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .pain-closing {
+      margin-top: 48px;
+      padding: 28px 32px;
+      background: var(--orange-pale);
+      border: 1px solid rgba(216, 90, 48, 0.15);
+      border-radius: 12px;
+      font-family: 'Instrument Serif', serif;
+      font-size: 22px;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .pain-closing em {
+      color: var(--orange);
+      font-style: italic;
+    }
+
+    /* NUMBERS SECTION */
+    .numbers-section {
+      background: var(--canvas);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 48px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.2s;
+    }
+
+    .stat-card:hover {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .stat-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stat-number {
+      font-family: 'Instrument Serif', serif;
+      font-size: 48px;
+      line-height: 1;
+      color: var(--orange);
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .stat-source {
+      font-size: 11px;
+      color: var(--ink-faint);
+      margin-top: 6px;
+    }
+
+    /* INTERACTIVE NUMBERS */
+    .data-viz {
+      margin-top: 56px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+      overflow: hidden;
+    }
+
+    .data-viz-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-bottom: 32px;
+      letter-spacing: 0.02em;
+    }
+
+    .platform-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .platform-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: default;
+    }
+
+    .platform-row:hover .bar-fill {
+      filter: brightness(1.05);
+    }
+
+    .platform-name {
+      font-size: 13px;
+      color: var(--ink-muted);
+      width: 90px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 8px;
+      background: var(--canvas);
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 20px;
+      background: var(--orange);
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .bar-fill.warm {
+      background: var(--orange);
+    }
+
+    .bar-fill.soft {
+      background: var(--orange-soft);
+    }
+
+    .bar-fill.faint {
+      background: #f5c4b3;
+    }
+
+    .bar-value {
+      font-family: 'Instrument Serif', serif;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-muted);
+      width: 50px;
+      flex-shrink: 0;
+    }
+
+    /* TOOLTIP */
+    .tooltip-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .tooltip-wrap .tooltip {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--canvas);
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .tooltip-wrap:hover .tooltip {
+      opacity: 1;
+    }
+
+    /* COST SLIDER */
+    .cost-calc {
+      margin-top: 48px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+    }
+
+    .calc-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-bottom: 28px;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .slider-label {
+      font-size: 13px;
+      color: var(--ink-muted);
+      width: 140px;
+      flex-shrink: 0;
+    }
+
+    .slider-row input[type=range] {
+      flex: 1;
+      -webkit-appearance: none;
+      height: 4px;
+      border-radius: 4px;
+      background: var(--border);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .slider-row input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--orange);
+      border: 2px solid white;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .slider-row input[type=range]::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    .slider-val {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      width: 60px;
+      text-align: right;
+    }
+
+    .calc-result {
+      margin-top: 24px;
+      padding: 24px;
+      background: var(--orange-pale);
+      border-radius: 10px;
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .result-item {}
+
+    .result-num {
+      font-family: 'Instrument Serif', serif;
+      font-size: 36px;
+      color: var(--orange);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .result-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* WHO IT'S FOR */
+    .for-section {
+      background: var(--white);
+    }
+
+    .for-list {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .for-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 20px;
+      background: var(--canvas);
+      border-radius: 10px;
+      border: 1px solid transparent;
+      transition: border-color 0.2s, background 0.2s;
+      opacity: 0;
+      transform: translateX(-12px);
+      transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.2s, background 0.2s;
+    }
+
+    .for-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .for-item:hover {
+      background: var(--orange-pale);
+      border-color: rgba(216, 90, 48, 0.2);
+    }
+
+    .for-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .for-item p {
+      font-size: 15px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .not-for {
+      margin-top: 32px;
+      padding: 20px 24px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .not-for p {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.7;
+    }
+
+    .not-for strong {
+      color: var(--ink);
+    }
+
+    /* BUILDER */
+    .builder-section {
+      background: var(--canvas);
+    }
+
+    .builder-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 48px;
+      max-width: 640px;
+      position: relative;
+    }
+
+    .builder-card::before {
+      content: '"';
+      font-family: 'Instrument Serif', serif;
+      font-size: 120px;
+      color: var(--orange-pale);
+      position: absolute;
+      top: -10px;
+      left: 32px;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .builder-text {
+      font-size: 16px;
+      color: var(--ink-muted);
+      line-height: 1.85;
+      position: relative;
+      z-index: 1;
+    }
+
+    .builder-text p+p {
+      margin-top: 16px;
+    }
+
+    .builder-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 28px;
+      padding: 10px 16px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    /* FINAL CTA */
+    .cta-section {
+      background: var(--ink);
+      text-align: center;
+      padding: 120px 24px;
+    }
+
+    .cta-section .section-label {
+      color: var(--orange-soft);
+    }
+
+    .cta-section .section-title {
+      color: var(--canvas);
+    }
+
+    .cta-section .section-body {
+      color: rgba(247, 246, 242, 0.6);
+      margin: 0 auto 48px;
+    }
+
+    .cta-form {
+      display: flex;
+      gap: 10px;
+      max-width: 420px;
+      margin: 0 auto;
+      justify-content: center;
+    }
+
+    .cta-form input {
+      flex: 1;
+      padding: 13px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      font-family: 'Inter', Tahoma, sans-serif;
+      font-size: 14px;
+      color: var(--canvas);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .cta-form input::placeholder {
+      color: rgba(247, 246, 242, 0.35);
+    }
+
+    .cta-form input:focus {
+      border-color: var(--orange-soft);
+    }
+
+    .cta-note {
+      font-size: 12px;
+      color: rgba(247, 246, 242, 0.35);
+      margin-top: 16px;
+    }
+
+    .waitlist-count {
+      display: inline-block;
+      margin-top: 32px;
+      font-size: 13px;
+      color: rgba(247, 246, 242, 0.5);
+    }
+
+    .waitlist-count strong {
+      color: var(--orange-soft);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 32px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer .logo {
+      color: rgba(247, 246, 242, 0.5);
+      font-size: 16px;
+    }
+
+    footer .logo span {
+      color: var(--orange-soft);
+    }
+
+    footer p {
+      font-size: 12px;
+      color: rgba(247, 246, 242, 0.3);
+    }
+
+    /* SUCCESS STATE */
+    .success-msg {
+      display: none;
+      font-size: 14px;
+      color: var(--orange);
+      font-weight: 500;
+      padding: 13px 0;
+      animation: fade-up 0.4s ease forwards;
+    }
+
+    /* DIVIDER */
+    .divider {
+      width: 40px;
+      height: 2px;
+      background: var(--orange);
+      margin: 24px 0;
+      border-radius: 2px;
+    }
+
+    /* SCROLL ANIMATIONS */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        padding: 16px 20px;
+      }
+
+      section {
+        padding: 72px 20px;
+      }
+
+      .hero-form {
+        flex-direction: column;
+      }
+
+      .cta-form {
+        flex-direction: column;
+      }
+
+      .data-viz,
+      .cost-calc,
+      .builder-card {
+        padding: 24px 20px;
+      }
+
+      .platform-name {
+        width: 70px;
+        font-size: 11px;
+      }
+
+      footer {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#" class="logo">dis<span>tro</span></a>
+    <!--<span style="font-size:12px;color:var(--ink-faint);font-family:'Inter',Tahoma,sans-serif;">currently in development</span>-->
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">For developer-bloggers</p>
+    <h1 class="hero-title">You spent 3 hours writing the post.</h1>
+    <h1 class="hero-sub-title"><em>Why does publishing take just as long?</em></h1>
+    <p class="hero-sub">Distro is for developers who write. Write once — and let Distro handle the rest.</p>
+    <p class="hero-note" style="opacity:0;animation:fade-up 0.7s ease forwards 0.65s;">Something is being built. Watch this space.</p>
+  </section>
+
+  <!-- PAIN -->
+  <section class="pain-section">
+    <div class="container">
+      <p class="section-label reveal">The problem</p>
+      <h2 class="section-title reveal">Sound familiar?</h2>
+      <p class="section-body reveal">You finish writing. Then the real work starts.</p>
+      <div class="pain-steps">
+        <div class="pain-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <strong>Copy into Dev.to</strong>
+            <span>Fix the formatting that broke in transit.</span>
+          </div>
+        </div>
+        <div class="pain-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <strong>Copy into Medium</strong>
+            <span>Fix it again. Different editor, different issues.</span>
+          </div>
+        </div>
+        <div class="pain-step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <strong>Open a new AI tab</strong>
+            <span>"Summarise this for LinkedIn." Edit the output — it sounds like a robot wrote it.</span>
+          </div>
+        </div>
+        <div class="pain-step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <strong>Back to AI</strong>
+            <span>"Now make this a Twitter thread." Manually fix the splits.</span>
+          </div>
+        </div>
+        <div class="pain-step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <strong>Paste everything, one tab at a time</strong>
+            <span>LinkedIn. X. Hashnode. Each one needs something slightly different.</span>
+          </div>
+        </div>
+        <div class="pain-step">
+          <div class="step-num">6</div>
+          <div class="step-content">
+            <strong>Realise you forgot Hashnode</strong>
+            <span>Start over.</span>
+          </div>
+        </div>
+      </div>
+      <div class="pain-closing reveal">
+        By the time you're done, you've spent as long distributing<br>as you did <em>writing</em>. Every. Single. Time.
+      </div>
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section class="numbers-section">
+    <div class="container-wide">
+      <p class="section-label reveal">The real cost</p>
+      <h2 class="section-title reveal">This isn't just annoying.<br>It's expensive.</h2>
+      <p class="section-body reveal">Based on developer creator surveys and our own research.</p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">3.5<small style="font-size:24px;">hrs</small></div>
+          <div class="stat-label">spent on distribution per post — not writing</div>
+          <div class="stat-source">Creator workflow surveys</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">40<small style="font-size:24px;">%</small></div>
+          <div class="stat-label">of total writing time lost to reformatting alone</div>
+          <div class="stat-source">Content creator research</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">182<small style="font-size:24px;">hrs</small></div>
+          <div class="stat-label">wasted per year for a once-a-week publisher</div>
+          <div class="stat-source">That's over a month of work</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">58<small style="font-size:24px;">%</small></div>
+          <div class="stat-label">of dev bloggers publish to 4+ platforms simultaneously</div>
+          <div class="stat-source">Platform usage surveys</div>
+        </div>
+      </div>
+
+      <!-- Platform time chart -->
+      <div class="data-viz reveal">
+        <p class="data-viz-title">Average minutes to reformat per platform — hover for details</p>
+        <div class="platform-bars" id="platform-bars">
+          <div class="platform-row" data-tip="Instagram requires image resize, caption rewrite, and hashtag sets">
+            <span class="platform-name">Instagram</span>
+            <div class="bar-track">
+              <div class="bar-fill warm" data-width="95"></div>
+            </div>
+            <span class="bar-value">35 min</span>
+          </div>
+          <div class="platform-row" data-tip="YouTube needs script edit, thumbnail concept, and description">
+            <span class="platform-name">YouTube</span>
+            <div class="bar-track">
+              <div class="bar-fill warm" data-width="100"></div>
+            </div>
+            <span class="bar-value">45 min</span>
+          </div>
+          <div class="platform-row" data-tip="LinkedIn needs a hook rewrite and tone shift from technical to professional">
+            <span class="platform-name">LinkedIn</span>
+            <div class="bar-track">
+              <div class="bar-fill soft" data-width="68"></div>
+            </div>
+            <span class="bar-value">25 min</span>
+          </div>
+          <div class="platform-row" data-tip="X / Twitter requires breaking into a thread with proper hooks per tweet">
+            <span class="platform-name">X / Twitter</span>
+            <div class="bar-track">
+              <div class="bar-fill soft" data-width="82"></div>
+            </div>
+            <span class="bar-value">30 min</span>
+          </div>
+          <div class="platform-row" data-tip="Medium formatting quirks and canonical URL setup add overhead">
+            <span class="platform-name">Medium</span>
+            <div class="bar-track">
+              <div class="bar-fill faint" data-width="60"></div>
+            </div>
+            <span class="bar-value">22 min</span>
+          </div>
+          <div class="platform-row" data-tip="Substack has a limited API but email formatting needs attention">
+            <span class="platform-name">Substack</span>
+            <div class="bar-track">
+              <div class="bar-fill faint" data-width="55"></div>
+            </div>
+            <span class="bar-value">20 min</span>
+          </div>
+          <div class="platform-row" data-tip="Dev.to has the best API but tags, cover image, and canonical setup take time">
+            <span class="platform-name">Dev.to</span>
+            <div class="bar-track">
+              <div class="bar-fill faint" data-width="50"></div>
+            </div>
+            <span class="bar-value">18 min</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calculator -->
+      <div class="cost-calc reveal">
+        <p class="calc-title">Calculate your own cost</p>
+        <div class="slider-row">
+          <span class="slider-label">Posts per week</span>
+          <input type="range" min="1" max="7" value="1" step="1" id="posts-slider" oninput="calcCost()">
+          <span class="slider-val" id="posts-val">1</span>
+        </div>
+        <div class="slider-row">
+          <span class="slider-label">Platforms</span>
+          <input type="range" min="2" max="8" value="4" step="1" id="platforms-slider" oninput="calcCost()">
+          <span class="slider-val" id="platforms-val">4</span>
+        </div>
+        <div class="slider-row">
+          <span class="slider-label">Your hourly value</span>
+          <input type="range" min="20" max="200" value="75" step="5" id="rate-slider" oninput="calcCost()">
+          <span class="slider-val" id="rate-val">$75</span>
+        </div>
+        <div class="calc-result">
+          <div class="result-item">
+            <div class="result-num" id="res-hours">182</div>
+            <div class="result-label">hours lost per year</div>
+          </div>
+          <div class="result-item">
+            <div class="result-num" id="res-cost">$13,650</div>
+            <div class="result-label">value of that time</div>
+          </div>
+          <div class="result-item">
+            <div class="result-num" id="res-weeks">4.5</div>
+            <div class="result-label">working weeks gone</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO IT'S FOR -->
+  <section class="for-section">
+    <div class="container">
+      <p class="section-label reveal">Who it's for</p>
+      <h2 class="section-title reveal">This is for you if —</h2>
+      <div class="for-list">
+        <div class="for-item">
+          <div class="for-dot"></div>
+          <p>You write about tech — things you're learning, bugs you fixed, tools you built.</p>
+        </div>
+        <div class="for-item">
+          <div class="for-dot"></div>
+          <p>You publish on Dev.to, Medium, Substack, or Hashnode.</p>
+        </div>
+        <div class="for-item">
+          <div class="for-dot"></div>
+          <p>You share on LinkedIn and X to grow your presence.</p>
+        </div>
+        <div class="for-item">
+          <div class="for-dot"></div>
+          <p>You do this alone — no team, no editor, no marketing department.</p>
+        </div>
+        <div class="for-item">
+          <div class="for-dot"></div>
+          <p>Every time you finish a post, the distribution feels like a second job.</p>
+        </div>
+      </div>
+      <div class="not-for reveal" style="margin-top:32px;">
+        <p><strong>Distro is not for</strong> agencies, content teams, or growth hackers. It's for the developer who writes because they want to — and wants the sharing to just work.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILDER -->
+  <section class="builder-section">
+    <div class="container">
+      <p class="section-label reveal">Who's building this</p>
+      <h2 class="section-title reveal">Built by a developer<br>who got tired of the same problem.</h2>
+      <div class="divider"></div>
+      <div class="builder-card reveal">
+        <div class="builder-text">
+          <p>I write about tech. I've been doing it for a while — sharing what I learn, building in public, trying to stay consistent.</p>
+          <p>And every time I published, I'd spend the same extra hour copy-pasting, reformatting, and switching tabs just to get one post across a few platforms.</p>
+          <p>I looked for something that solved this. Nothing did — not completely, not for developers specifically.</p>
+          <p>So I'm building it.</p>
+          <p>Distro is early. There's no product yet — just a problem worth solving and a small group of people who feel it too. If that's you, I'd love to have you involved from the start.</p>
+        </div>
+        <div class="builder-badge">
+          <div class="badge-dot"></div>
+          Building in public · Early stage
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="#" class="logo">dis<span>tro</span></a>
+    <p>Built by a developer, for developers. Currently in development.</p>
+    <p style="font-size:12px;color:rgba(247,246,242,0.3);">© 2026 Distro</p>
+  </footer>
+
+  <script>
+    // Nav scroll
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(el => {
+        if (el.isIntersecting) {
+          el.target.classList.add('visible');
+          // Animate bars
+          el.target.querySelectorAll && el.target.querySelectorAll('.bar-fill').forEach(b => {
+            setTimeout(() => { b.style.width = b.dataset.width + '%'; }, 100);
+          });
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal, .stat-card, .pain-step, .for-item').forEach(el => observer.observe(el));
+
+    // Animate bars when data-viz becomes visible
+    const barObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('.bar-fill').forEach((b, i) => {
+            setTimeout(() => { b.style.width = b.dataset.width + '%'; }, i * 80);
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+
+    const dataViz = document.querySelector('.data-viz');
+    if (dataViz) barObserver.observe(dataViz);
+
+    // Stagger pain steps
+    const stepObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const steps = entry.target.querySelectorAll('.pain-step');
+          steps.forEach((s, i) => {
+            setTimeout(() => s.classList.add('visible'), i * 100);
+          });
+        }
+      });
+    }, { threshold: 0.1 });
+
+    const painSteps = document.querySelector('.pain-steps');
+    if (painSteps) stepObserver.observe(painSteps);
+
+    // Stagger for-items
+    const forObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('.for-item').forEach((el, i) => {
+            setTimeout(() => el.classList.add('visible'), i * 80);
+          });
+        }
+      });
+    }, { threshold: 0.1 });
+
+    const forList = document.querySelector('.for-list');
+    if (forList) forObserver.observe(forList);
+
+    // Stagger stat cards
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('.stat-card').forEach((el, i) => {
+            setTimeout(() => el.classList.add('visible'), i * 100);
+          });
+        }
+      });
+    }, { threshold: 0.1 });
+
+    const statsGrid = document.querySelector('.stats-grid');
+    if (statsGrid) statsObserver.observe(statsGrid);
+
+    // Platform row tooltips
+    document.querySelectorAll('.platform-row').forEach(row => {
+      const tip = row.dataset.tip;
+      if (!tip) return;
+      const tt = document.createElement('div');
+      tt.style.cssText = 'position:fixed;background:#1a1a18;color:#f7f6f2;font-size:11px;padding:7px 12px;border-radius:6px;pointer-events:none;opacity:0;transition:opacity 0.15s;z-index:999;max-width:260px;line-height:1.5;';
+      tt.textContent = tip;
+      document.body.appendChild(tt);
+      row.addEventListener('mouseenter', e => {
+        tt.style.opacity = '1';
+        tt.style.left = (e.clientX + 12) + 'px';
+        tt.style.top = (e.clientY - 36) + 'px';
+      });
+      row.addEventListener('mousemove', e => {
+        tt.style.left = (e.clientX + 12) + 'px';
+        tt.style.top = (e.clientY - 36) + 'px';
+      });
+      row.addEventListener('mouseleave', () => { tt.style.opacity = '0'; });
+    });
+
+    // Calculator
+    function calcCost() {
+      const posts = parseInt(document.getElementById('posts-slider').value);
+      const platforms = parseInt(document.getElementById('platforms-slider').value);
+      const rate = parseInt(document.getElementById('rate-slider').value);
+      document.getElementById('posts-val').textContent = posts;
+      document.getElementById('platforms-val').textContent = platforms;
+      document.getElementById('rate-val').textContent = '$' + rate;
+
+      const minsPerPost = platforms * 22;
+      const hoursPerYear = Math.round((minsPerPost / 60) * posts * 52);
+      const cost = (hoursPerYear * rate).toLocaleString();
+      const weeks = (hoursPerYear / 40).toFixed(1);
+
+      document.getElementById('res-hours').textContent = hoursPerYear;
+      document.getElementById('res-cost').textContent = '$' + cost;
+      document.getElementById('res-weeks').textContent = weeks;
+    }
+
+    // Form submit placeholder — no active forms yet
+    // Waitlist coming soon
+  </script>
+</body>
+
+</html>
