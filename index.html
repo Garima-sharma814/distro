@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Distro — Write once. Reach everywhere.</title>
+  <title>Distro: Write once. Reach everywhere.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -869,6 +869,19 @@
       color: rgba(247, 246, 242, 0.3);
     }
 
+    footer p a {
+      color: rgba(247, 246, 242, 0.55);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(240, 153, 123, 0.35);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    footer p a:hover,
+    footer p a:focus-visible {
+      color: var(--orange-soft);
+      border-color: var(--orange-soft);
+    }
+
     /* SUCCESS STATE */
     .success-msg {
       display: none;
@@ -948,7 +961,7 @@
     <p class="hero-eyebrow">For developer-bloggers</p>
     <h1 class="hero-title">You spent 3 hours writing the post.</h1>
     <h1 class="hero-sub-title"><em>Why does publishing take just as long?</em></h1>
-    <p class="hero-sub">Distro is for developers who write. Write once — and let Distro handle the rest.</p>
+    <p class="hero-sub">Distro is for developers who write. Write once, and let Distro handle the rest.</p>
     <p class="hero-note" style="opacity:0;animation:fade-up 0.7s ease forwards 0.65s;">Something is being built. Watch this space.</p>
   </section>
 
@@ -977,7 +990,7 @@
           <div class="step-num">3</div>
           <div class="step-content">
             <strong>Open a new AI tab</strong>
-            <span>"Summarise this for LinkedIn." Edit the output — it sounds like a robot wrote it.</span>
+            <span>"Summarise this for LinkedIn." Edit the output. It sounds like a robot wrote it.</span>
           </div>
         </div>
         <div class="pain-step">
@@ -1018,7 +1031,7 @@
       <div class="stats-grid">
         <div class="stat-card">
           <div class="stat-number">3.5<small style="font-size:24px;">hrs</small></div>
-          <div class="stat-label">spent on distribution per post — not writing</div>
+          <div class="stat-label">spent on distribution per post, not writing</div>
           <div class="stat-source">Creator workflow surveys</div>
         </div>
         <div class="stat-card">
@@ -1040,7 +1053,7 @@
 
       <!-- Platform time chart -->
       <div class="data-viz reveal">
-        <p class="data-viz-title">Average minutes to reformat per platform — hover for details</p>
+        <p class="data-viz-title">Average minutes to reformat per platform (hover for details)</p>
         <div class="platform-bars" id="platform-bars">
           <div class="platform-row" data-tip="Instagram requires image resize, caption rewrite, and hashtag sets">
             <span class="platform-name">Instagram</span>
@@ -1134,11 +1147,11 @@
   <section class="for-section">
     <div class="container">
       <p class="section-label reveal">Who it's for</p>
-      <h2 class="section-title reveal">This is for you if —</h2>
+      <h2 class="section-title reveal">This is for you if:</h2>
       <div class="for-list">
         <div class="for-item">
           <div class="for-dot"></div>
-          <p>You write about tech — things you're learning, bugs you fixed, tools you built.</p>
+          <p>You write about tech: things you're learning, bugs you fixed, tools you built.</p>
         </div>
         <div class="for-item">
           <div class="for-dot"></div>
@@ -1150,7 +1163,7 @@
         </div>
         <div class="for-item">
           <div class="for-dot"></div>
-          <p>You do this alone — no team, no editor, no marketing department.</p>
+          <p>You do this alone: no team, no editor, no marketing department.</p>
         </div>
         <div class="for-item">
           <div class="for-dot"></div>
@@ -1158,7 +1171,7 @@
         </div>
       </div>
       <div class="not-for reveal" style="margin-top:32px;">
-        <p><strong>Distro is not for</strong> agencies, content teams, or growth hackers. It's for the developer who writes because they want to — and wants the sharing to just work.</p>
+        <p><strong>Distro is not for</strong> agencies, content teams, or growth hackers. It's for the developer who writes because they want to, and wants the sharing to just work.</p>
       </div>
     </div>
   </section>
@@ -1171,11 +1184,11 @@
       <div class="divider"></div>
       <div class="builder-card reveal">
         <div class="builder-text">
-          <p>I write about tech. I've been doing it for a while — sharing what I learn, building in public, trying to stay consistent.</p>
+          <p>I write about tech. I've been doing it for a while, sharing what I learn, building in public, trying to stay consistent.</p>
           <p>And every time I published, I'd spend the same extra hour copy-pasting, reformatting, and switching tabs just to get one post across a few platforms.</p>
-          <p>I looked for something that solved this. Nothing did — not completely, not for developers specifically.</p>
+          <p>I looked for something that solved this. Nothing did. Not completely, not for developers specifically.</p>
           <p>So I'm building it.</p>
-          <p>Distro is early. There's no product yet — just a problem worth solving and a small group of people who feel it too. If that's you, I'd love to have you involved from the start.</p>
+          <p>Distro is early. There's no product yet, just a problem worth solving and a small group of people who feel it too. If that's you, I'd love to have you involved from the start.</p>
         </div>
         <div class="builder-badge">
           <div class="badge-dot"></div>
@@ -1190,7 +1203,7 @@
   <!-- FOOTER -->
   <footer>
     <a href="#" class="logo">dis<span>tro</span></a>
-    <p>Built by a developer, for developers. Currently in development.</p>
+    <p>Built by <a href="https://garimasharma.netlify.app/" target="_blank" rel="noopener">a developer</a>, for developers. Currently in development.</p>
     <p style="font-size:12px;color:rgba(247,246,242,0.3);">© 2026 Distro</p>
   </footer>
 
@@ -1311,7 +1324,7 @@
       document.getElementById('res-weeks').textContent = weeks;
     }
 
-    // Form submit placeholder — no active forms yet
+    // Form submit placeholder, no active forms yet
     // Waitlist coming soon
   </script>
 </body>
